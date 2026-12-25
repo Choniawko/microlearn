@@ -20,11 +20,11 @@ export async function start(page: Page) {
   await expect(current(page)).toBeVisible();
 }
 
-/** Przeciągnięcie palcem przez CDP: sprawdza też przyciąganie i łańcuch przewijania. */
+/** Przeciągnięcie palcem przez CDP: sprawdza też przyciąganie i łańcuch przewijania. `dy` musi przekraczać pół ekranu, bo wynik krótszego gestu zależy od jego tempa. */
 export async function swipe(page: Page, dy: number) {
   const cdp = await page.context().newCDPSession(page);
   const x = 195;
-  const from = dy < 0 ? 480 : 200;
+  const from = dy < 0 ? 540 : 160;
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: from }] });
   for (let i = 1; i <= 12; i++) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: from + (dy * i) / 12 }] });

@@ -10,13 +10,13 @@ test('gest przewija dokładnie jedną kartę, a powrót przywraca poprzednią', 
   await start(page);
   await openCard(page, 'g-hum');
   const first = await cardId(page);
-  await swipe(page, -280);
+  await swipe(page, -380);
   await expect.poll(() => cardId(page)).not.toBe(first);
   await expect.poll(() => page.getByTestId('feed').evaluate((el) => el.scrollTop / el.clientHeight)).toBe(1);
-  await swipe(page, 280);
+  await swipe(page, 380);
   // Długa karta najpierw oddaje własne przewinięcie.
   await page.waitForTimeout(700);
-  if ((await cardId(page)) !== first) await swipe(page, 280);
+  if ((await cardId(page)) !== first) await swipe(page, 380);
   await expect.poll(() => cardId(page)).toBe(first);
 });
 
