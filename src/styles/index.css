@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* iPhone w Safari z paskami ma około 660 px wysokości; w trybie aplikacji część zabierają marginesy systemowe. */
+@custom-variant short (@media (height < 860px) and (width < 64rem));
+
+@theme inline {
+  --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-raised: var(--raised);
+}
+
+/*
+ * Kolory pełnią stałe role w całej aplikacji:
+ *   --ground  barwa dziedziny, wypełnia ekran
+ *   --panel   neutralne tło wizualizacji
+ *   --u --i --p --b   napięcie, prąd, moc/energia, pole magnetyczne
+ *   --l1 --l2 --l3 --n --pe   przewody zgodnie z oznaczeniami instalacyjnymi
+ * Pary --u/--i/--p/--b sprawdzono walidatorem dla ślepoty barw; każda seria ma też podpis.
+ */
+:root {
+  color-scheme: light;
+  --ink: #14201f;
+  --soft: color-mix(in oklab, var(--ink) 76%, var(--ground));
+  --panel: #fbfaf6;
+  --line: color-mix(in oklab, var(--ink) 18%, transparent);
+  --raised: color-mix(in oklab, white 42%, var(--ground));
+  --mute: #6d7674;
+  --faint: #d9dcd6;
+  --u: #1f6fd6; --i: #d1361f; --p: #c98f00; --b: #0b8f6c;
+  --l1: #8a5526; --l2: #1b1b1b; --l3: #8b8f92; --n: #2f86d1; --pe: #3f9b35;
+  --ok: #0b7a4b; --bad: #b3261e;
+  --ground: #c9cdd2;
+}
+[data-palette='plum'] { --ground: #dcbfe6; }
+[data-palette='teal'] { --ground: #9fd8cb; }
+[data-palette='brick'] { --ground: #f2ab90; }
+[data-palette='blue'] { --ground: #a5c8f2; }
+[data-palette='ochre'] { --ground: #f0cf73; }
+[data-palette='rose'] { --ground: #f3b3c4; }
+[data-palette='moss'] { --ground: #bcd88f; }
+[data-palette='slate'] { --ground: #c9cdd2; }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3efe6;
+  --panel: color-mix(in oklab, black 42%, var(--ground));
+  --raised: color-mix(in oklab, white 11%, var(--ground));
+  --mute: #9aa5a2;
+  --faint: #3a4543;
+  --u: #4a97ee; --i: #d94a35; --p: #be9410; --b: #1fa37c;
+  --l1: #c08a55; --l2: #efece4; --l3: #8e9497; --n: #5aa6e8; --pe: #6cc05c;
+  --ok: #58cf95; --bad: #ff8d7e;
+  --ground: #1f2328;
+}
+[data-theme='dark'] [data-palette='plum'] { --ground: #321a3b; }
+[data-theme='dark'] [data-palette='teal'] { --ground: #0f3735; }
+[data-theme='dark'] [data-palette='brick'] { --ground: #451c12; }
+[data-theme='dark'] [data-palette='blue'] { --ground: #132c4e; }
+[data-theme='dark'] [data-palette='ochre'] { --ground: #3d2f0c; }
+[data-theme='dark'] [data-palette='rose'] { --ground: #45192a; }
+[data-theme='dark'] [data-palette='moss'] { --ground: #243514; }
+[data-theme='dark'] [data-palette='slate'] { --ground: #1f2328; }
+
+/* Zmienne pochodne trzeba przeliczyć wewnątrz elementu z własną paletą. */
+[data-palette] {
+  --soft: color-mix(in oklab, var(--ink) 76%, var(--ground));
+  --raised: color-mix(in oklab, white 42%, var(--ground));
+  background-color: var(--ground);
+  color: var(--ink);
+}
+[data-theme='dark'] [data-palette] {
+  --panel: color-mix(in oklab, black 42%, var(--ground));
+  --raised: color-mix(in oklab, white 11%, var(--ground));
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  svg text { font-family: var(--font-sans); fill: var(--ink); font-size: 12px; }
+  svg .m { fill: var(--mute); }
+}
+
+@layer components {
+  .display { overflow-wrap: break-word; font-variation-settings: 'wdth' 112; font-weight: 720; letter-spacing: -0.015em; line-height: 1.08; }
+  .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 8px 16px; font-weight: 620; font-size: 15px; background: var(--raised); color: var(--ink); }
+  .btn-main { background: var(--ink); color: var(--ground); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .field { width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink); padding: 9px 12px; font-size: 16px; }
+
+  .feed { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior-y: contain; }
+  .feed::-webkit-scrollbar { display: none; }
+  .feed > section { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .card-scroll { overflow-y: auto; scrollbar-width: none; }
+  .card-scroll::-webkit-scrollbar { display: none; }
+  /* Wygaszona dolna krawędź mówi, że treść ciągnie się dalej. */
+  @media (width < 64rem) { .card-scroll { mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); } }
+
+  .katex { font-size: 1.08em; }
+  .tex-block .katex { font-size: clamp(1.25rem, 6.4vw, 2rem); }
+  .tex-block .katex-display { margin: 0; }
+
+  .slider { appearance: none; width: 100%; height: 36px; background: transparent; touch-action: pan-y; margin: 0; }
+  .slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--fill), var(--faint) var(--fill)); }
+  .slider::-moz-range-track { height: 6px; border-radius: 3px; background: var(--faint); }
+  .slider::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--ink); }
+  .slider::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--panel); border: 3px solid var(--ink); }
+  .slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--panel); border: 3px solid var(--ink); }
+
+  dialog.sheet { margin: auto auto 0; width: 100%; max-width: 620px; max-height: 86dvh; border: 0; padding: 0; border-radius: 24px 24px 0 0; overflow: hidden; }
+  dialog.sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+  @media (min-width: 700px) { dialog.sheet { margin: auto; border-radius: 24px; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) {
+    .feed { scroll-behavior: auto; }
+    .chrome { transition: background-color 0.35s ease, color 0.35s ease; }
+    dialog.sheet[open] { animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pop { animation: pop 0.22s ease-out; }
+  }
+}
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes pop { from { transform: translateY(6px); opacity: 0; } }
