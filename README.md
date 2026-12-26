@@ -68,7 +68,7 @@ Integracje z modelami sprawdzono tylko na atrapach, bez prawdziwego połączenia
 
 ## Zanim zaufasz treści
 
-Karty startowe powstały z pomocą AI. Obliczenia i zachowanie symulacji sprawdzają testy, ale **żaden specjalista nie zrecenzował treści**. Pozycje literatury na kartach wskazują, gdzie sprawdzić temat, i nie są cytatami. Błąd zgłosisz na karcie: **Więcej → Zgłoś błąd merytoryczny**.
+Karty startowe powstały z pomocą AI. Obliczenia i zachowanie symulacji sprawdzają testy, ale **żaden specjalista nie zrecenzował treści**. Pozycje literatury na kartach wskazują, gdzie sprawdzić temat, i nie są cytatami. Błąd zgłosisz na karcie: **Więcej → Zgłoś błąd merytoryczny**. Zakres przeglądu i źródła: [docs/WERYFIKACJA.md](docs/WERYFIKACJA.md).
 
 Karty o bezpieczeństwie nie zastępują szkolenia, uprawnień ani obowiązujących norm. Dobór tematów do kierunków Politechniki Poznańskiej oraz ELE.02 i ELE.05 to założenie autora, a nie oficjalny program.
 

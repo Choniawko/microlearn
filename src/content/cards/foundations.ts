@@ -110,7 +110,7 @@ export const foundations = [
     { left: 'Kondensator', right: 'Cewka', rows: [
       { aspect: 'Magazynuje energię w', left: 'polu elektrycznym', right: 'polu magnetycznym' },
       { aspect: 'Nie pozwala na skok', left: 'napięcia', right: 'prądu' },
-      { aspect: 'W chwili włączenia działa jak', left: 'zwarcie', right: 'przerwa' },
+      { aspect: 'W chwili włączenia działa jak', left: 'zwarcie (gdy rozładowany)', right: 'przerwa (gdy bez prądu)' },
       { aspect: 'W stanie ustalonym DC działa jak', left: 'przerwa', right: 'zwarcie' }],
       details: r`Energia: $\frac12CU^2$ oraz $\frac12LI^2$. Zamień miejscami napięcie z prądem oraz C z L, a wzory jednego elementu zmienią się we wzory drugiego.` }),
   card('practice', 'c-flyback', 'inductance rl', 'pa', 2, 'TO', 'Po co dioda przy cewce przekaźnika?',
