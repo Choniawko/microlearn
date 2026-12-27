@@ -1,12 +1,14 @@
 # MicroLearn
 
+**[▶ Otwórz aplikację](https://choniawko.github.io/microlearn/)**
+
 Mikronauka zamiast scrollowania. Otwierasz aplikację i od razu widzisz kartę do przeczytania, obejrzenia albo rozwiązania. Przesuwasz palcem i dostajesz następną. Nie ma konta, planu dnia, punktów ani serii.
 
 Zestaw startowy ma 137 kart z elektrotechniki i energetyki, w tym 14 interaktywnych symulacji. Wszystko działa bez sieci i bez klucza API.
 
 ## Na telefonie
 
-1. Otwórz adres aplikacji. Po publikacji na GitHub Pages ma on postać `https://<konto>.github.io/<repozytorium>/`.
+1. Otwórz na telefonie [choniawko.github.io/microlearn](https://choniawko.github.io/microlearn/).
 2. iPhone, Safari: **Udostępnij → Do ekranu początkowego**. Android, Chrome: **⋮ → Zainstaluj aplikację**.
 3. Uruchom ją raz z ikony przy włączonym internecie. Potem działa offline.
 
